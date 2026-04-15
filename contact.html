@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Get in touch with Lokesh for web development projects, collaborations, or just to say hello. Contact form and details available.">
+    <meta name="keywords" content="contact, web developer, hire, collaboration, Lokesh, portfolio contact">
+    <meta name="author" content="Lokesh">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Contact Lokesh | Web Developer">
+    <meta property="og:description" content="Let's work together! Reach out for projects or collaborations.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <title>Contact | Lokesh - Get In Touch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border-bottom: 2px solid #00d4ff;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #00d4ff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #00d4ff;
+            color: #1a1a2e;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contact Info Cards */
+        .contact-info {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 2rem;
+        }
+
+        .contact-info h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            border-left: 4px solid #764ba2;
+            padding-left: 1rem;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin: 1rem 0;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+            background: #e9ecef;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .info-details h3 {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-details p, .info-details a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .info-details a:hover {
+            color: #764ba2;
+        }
+
+        /* Availability Badge */
+        .availability {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .availability span {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 2rem;
+        }
+
+        .contact-form h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            border-left: 4px solid #764ba2;
+            padding-left: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .map-section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            border-left: 4px solid #764ba2;
+            padding-left: 1rem;
+            text-align: left;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #e0e0e0, #ccc);
+            height: 250px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: #ccc;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #00d4ff;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        /* ========== ENHANCED RESPONSIVE STYLES ========== */
+        
+        /* Tablet Devices (768px to 1024px) */
+        @media (max-width: 1024px) {
+            .container {
+                margin: 1.5rem auto;
+                padding: 0 1.5rem;
+            }
+            
+            .contact-grid {
+                gap: 1.5rem;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Mobile Landscape & Small Tablets (481px to 767px) */
+        @media (max-width: 767px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.95rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 1.5rem;
+                border-radius: 25px;
+            }
+            
+            .contact-info h2, .contact-form h2 {
+                font-size: 1.4rem;
+            }
+            
+            .contact-info > p {
+                font-size: 0.9rem;
+            }
+            
+            .info-card {
+                padding: 0.8rem;
+                margin: 0.8rem 0;
+            }
+            
+            .info-icon {
+                font-size: 1.8rem;
+                margin-right: 0.8rem;
+            }
+            
+            .info-details h3 {
+                font-size: 0.9rem;
+            }
+            
+            .info-details p, .info-details a {
+                font-size: 0.85rem;
+            }
+            
+            .availability span {
+                font-size: 1rem;
+            }
+            
+            .availability {
+                padding: 0.8rem;
+            }
+            
+            .form-group {
+                margin-bottom: 1rem;
+            }
+            
+            .form-group label {
+                font-size: 0.9rem;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+            
+            .submit-btn {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+            
+            .map-section {
+                padding: 1.5rem;
+                margin-top: 1.5rem;
+                border-radius: 25px;
+            }
+            
+            .map-section h2 {
+                font-size: 1.4rem;
+            }
+            
+            .map-placeholder {
+                height: 200px;
+                font-size: 1rem;
+            }
+            
+            .footer {
+                padding: 2rem 1rem 1rem;
+                margin-top: 2rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .footer-section {
+                text-align: center;
+            }
+            
+            .copyright {
+                font-size: 0.8rem;
+                padding-top: 1.5rem;
+                margin-top: 1.5rem;
+            }
+        }
+        
+        /* Mobile Portrait (320px to 480px) */
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .nav-links {
+                gap: 0.6rem;
+            }
+            
+            .nav-links a {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.85rem;
+            }
+            
+            .container {
+                padding: 0 0.8rem;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 1.2rem;
+                border-radius: 20px;
+            }
+            
+            .contact-info h2, .contact-form h2 {
+                font-size: 1.3rem;
+                padding-left: 0.8rem;
+            }
+            
+            .info-card {
+                padding: 0.6rem;
+            }
+            
+            .info-icon {
+                font-size: 1.5rem;
+                margin-right: 0.6rem;
+            }
+            
+            .info-details h3 {
+                font-size: 0.85rem;
+            }
+            
+            .info-details p, .info-details a {
+                font-size: 0.8rem;
+            }
+            
+            .availability span {
+                font-size: 0.9rem;
+            }
+            
+            .form-group label {
+                font-size: 0.85rem;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 0.6rem;
+                font-size: 0.85rem;
+            }
+            
+            .submit-btn {
+                padding: 0.7rem;
+                font-size: 0.95rem;
+            }
+            
+            .map-section {
+                padding: 1.2rem;
+            }
+            
+            .map-section h2 {
+                font-size: 1.3rem;
+            }
+            
+            .map-placeholder {
+                height: 180px;
+                font-size: 0.9rem;
+            }
+            
+            .footer-section h3 {
+                font-size: 1.1rem;
+            }
+            
+            .footer-section p, .footer-section li {
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* Very Small Devices (under 320px) */
+        @media (max-width: 320px) {
+            .contact-info h2, .contact-form h2 {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                gap: 0.4rem;
+            }
+            
+            .nav-links a {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.75rem;
+            }
+            
+            .info-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .info-icon {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+            
+            .map-placeholder {
+                height: 150px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Fix for hover effects on touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .info-card:hover {
+                transform: none;
+            }
+            
+            .submit-btn:hover {
+                transform: none;
+            }
+            
+            .logo:hover {
+                transform: none;
+            }
+            
+            .nav-links a:hover {
+                transform: none;
+            }
+        }
+        
+        /* Ensure smooth scrolling on all devices */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        /* Fix for iOS Safari 100vh issue */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+        }
+        
+        /* Improve text readability on mobile */
+        @media (max-width: 767px) {
+            body {
+                -webkit-text-size-adjust: 100%;
+            }
+            
+            p, li, a, h1, h2, h3, label {
+                word-break: break-word;
+            }
+        }
+        
+        /* Better tap targets on mobile */
+        @media (max-width: 767px) {
+            .nav-links a,
+            .submit-btn,
+            .footer-section a,
+            .info-card {
+                min-height: 44px;
+            }
+            
+            .info-card {
+                cursor: pointer;
+            }
+            
+            input, select, textarea, button {
+                font-size: 16px !important;
+            }
+        }
+        
+        /* Form input zoom fix for iOS */
+        @media (max-width: 767px) {
+            input, select, textarea {
+                font-size: 16px;
+            }
+        }
+        
+        /* Improve spacing for very small screens */
+        @media (max-width: 480px) {
+            .contact-info > p {
+                font-size: 0.85rem;
+                margin-bottom: 1rem;
+            }
+            
+            .form-message {
+                font-size: 0.85rem;
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">🚀 Lokesh.dev</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="contact-grid">
+        <!-- Left Column - Contact Info -->
+        <div class="contact-info">
+            <h2>📞 Let's Connect</h2>
+            <p style="margin-bottom: 1.5rem;">Have a project in mind? I'd love to hear about it! Reach out anytime.</p>
+            
+            <div class="info-card">
+                <div class="info-icon">📧</div>
+                <div class="info-details">
+                    <h3>Email</h3>
+                    <a href="mailto:lokesh@example.com">lokesh@example.com</a>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">📱</div>
+                <div class="info-details">
+                    <h3>Phone / WhatsApp</h3>
+                    <p>+91 98765 43210</p>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <div class="info-details">
+                    <h3>Location</h3>
+                    <p>Bangalore, India (Remote worldwide)</p>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">💼</div>
+                <div class="info-details">
+                    <h3>Work Hours</h3>
+                    <p>Mon-Fri: 10 AM - 7 PM IST</p>
+                </div>
+            </div>
+            
+            <div class="availability">
+                <span>✅ Available for freelance & collaborations</span>
+            </div>
+        </div>
+        
+        <!-- Right Column - Contact Form -->
+        <div class="contact-form">
+            <h2>✉️ Send a Message</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select a subject</option>
+                        <option value="project">Project Inquiry</option>
+                        <option value="collaboration">Collaboration</option>
+                        <option value="job">Job Opportunity</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or idea..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Message →</button>
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Map Section -->
+    <div class="map-section">
+        <h2>📍 Find Me</h2>
+        <div class="map-placeholder">
+            🗺️ Interactive Map - Based in Bangalore, India | Available Worldwide
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>🚀 My Website</h3>
+            <p>Creating innovative web solutions with passion and precision.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p>📧 lokesh@example.com</p>
+            <p>📱 +91 98765 43210</p>
+            <p>📍 India</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2026 Lokesh. All rights reserved. | Built with ❤️ for the web</p>
+    </div>
+</footer>
+
+<script>
+    // Contact form handling with validation and submission
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value.trim();
+        
+        // Validation
+        if (!name || !email || !subject || !message) {
+            showMessage('Please fill in all required fields.', 'error');
+            return;
+        }
+        
+        if (!isValidEmail(email)) {
+            showMessage('Please enter a valid email address.', 'error');
+            return;
+        }
+        
+        // Simulate form submission (in real scenario, you'd send to server)
+        showMessage('Thank you! Your message has been sent. I\'ll get back to you soon!', 'success');
+        form.reset();
+        
+        // Clear success message after 5 seconds
+        setTimeout(() => {
+            formMessage.style.display = 'none';
+        }, 5000);
+    });
+    
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+    
+    function showMessage(msg, type) {
+        formMessage.textContent = msg;
+        formMessage.className = `form-message ${type}`;
+        formMessage.style.display = 'block';
+        
+        // Auto hide error after 4 seconds
+        if (type === 'error') {
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
